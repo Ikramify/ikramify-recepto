@@ -45,21 +45,21 @@ function render(){
   $('#statCount').textContent=proofs.length;
   $('#statTotal').textContent=proofs.reduce((s,p)=>s+(p.amount||0),0).toLocaleString();
   $('#statTypes').textContent=new Set(proofs.map(p=>p.type)).size;
-  if(!list.length){box.innerHTML='<div class="empty"><h3>No proof cards yet</h3><p>Drop payment or receipt screenshots above. Recepto reads them in your browser — nothing is uploaded.</p></div>';return}
+  if(!list.length){box.innerHTML='<div class="empty"><div class="big-icon">▤</div><h3>No proof cards yet</h3><p>Drop payment or receipt screenshots above. Recepto reads them in your browser — nothing is uploaded.</p></div>';return}
   box.innerHTML=list.map(p=>`<article class="card proof">
     ${p.img?`<img src="${p.img}" alt="Receipt screenshot">`:''}
     <div style="flex:1"><span class="tag">${esc(p.type)}</span>
     <div class="amount">${p.amount!=null?p.amount.toLocaleString():'Amount not detected'}</div>
     <div class="meta">${p.name?'Name: '+esc(p.name)+'<br>':''}${p.date?'Date: '+esc(p.date)+'<br>':''}${p.txn?'Transaction: '+esc(p.txn)+'<br>':''}File: ${esc(p.fileName)} · Added ${new Date(p.added).toLocaleDateString()}</div>
     <details><summary>Text read from screenshot</summary><p class="meta">${esc(p.text)||'No text detected.'}</p></details>
-    <p><button class="btn ghost" onclick="editProof('${p.id}')">Edit amount/name</button>
-    <button class="btn ghost" onclick="deleteProof('${p.id}')">Delete</button></p></div></article>`).join('');
+    <p><button class="btn ghost small" onclick="editProof('${p.id}')">Edit amount/name</button>
+    <button class="btn ghost small" onclick="deleteProof('${p.id}')">Delete</button></p></div></article>`).join('');
 }
 window.deleteProof=id=>{if(confirm('Delete this proof card?')){proofs=proofs.filter(p=>p.id!==id);save();render()}};
 window.editProof=id=>{const p=proofs.find(x=>x.id===id);if(!p)return;const a=prompt('Amount',p.amount??'');if(a!==null)p.amount=parseFloat(a.replace(/,/g,''))||null;const n=prompt('Name',p.name||'');if(n!==null)p.name=n;save();render()};
 document.addEventListener('DOMContentLoaded',()=>{
   const drop=$('#drop'),input=$('#files');
-  if(drop){drop.onclick=()=>input.click();
+  if(drop){drop.onclick=()=>input.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}};
     drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
     drop.ondragleave=()=>drop.classList.remove('over');
     drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');processFiles([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')))};
