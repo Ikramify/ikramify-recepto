@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool — Recepto by IkramiFy</title><meta name="description" content="Recepto by IkramiFy turns payment and receipt screenshots into searchable proof cards, privately in your browser.">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/style.css"></head><body>
+<header><div class="nav"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Recepto logo"><span>Recepto<small>by IkramiFy</small></span></a><nav><a class="" href="index.html">Home</a><a class="active" href="tool.html">Tool</a><a class="" href="how.html">How it works</a><a class="" href="pricing.html">Pricing</a><a class="" href="contact.html">Contact / Developers</a></nav></div></header>
+<main class="wrap"><section>
+<p class="eyebrow">Recepto tool</p><h1 style="font-size:36px">Drop screenshots. Get proof cards.</h1>
+<div class="drop no-print" id="drop"><h3>Drop receipt screenshots here, or click to choose</h3>
+<p class="meta">Payment confirmations, bank transfers, booking codes and invoices. Images only.</p></div>
+<input type="file" id="files" accept="image/*" multiple hidden>
+<p id="status" class="meta" role="status"></p>
+<div class="progress" id="progress"><i id="progressFill"></i></div>
+<div class="stats">
+<div class="card stat"><b id="statCount">0</b>Proof cards saved</div>
+<div class="card stat"><b id="statTotal">0</b>Combined amount detected</div>
+<div class="card stat"><b id="statTypes">0</b>Proof types</div></div>
+<div class="toolbar no-print"><div><label for="search">Search amount, name, date or transaction</label><input id="search" placeholder="e.g. 5000 or Ahmed"></div>
+<div><label for="filterType">Type</label><select id="filterType"><option>All</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option>Booking</option><option>Invoice</option><option>Receipt</option></select></div>
+<div><label for="sortBy">Sort</label><select id="sortBy"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="amount-desc">Amount high to low</option><option value="amount-asc">Amount low to high</option></select></div>
+<div><button class="btn" id="exportBtn">Export / Print PDF</button></div></div>
+<div id="proofs" class="grid" style="grid-template-columns:1fr"></div>
+<p class="no-print" style="margin-top:20px"><button class="btn ghost" id="clearBtn">Delete all proof cards</button></p>
+<p class="meta">Reading quality depends on screenshot clarity. You can edit the amount or name on any card. Always confirm important payments in your bank or wallet app.</p>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="assets/app.js"></script>
+<footer><div class="wrap"><p><strong>Recepto by IkramiFy</strong> — Your screenshots, searchable.</p>
+<p>Official website: <a href="https://ikramify.github.io/ikramify-website/">ikramify.github.io/ikramify-website</a> ·
+Email: <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a> ·
+WhatsApp: <a href="https://wa.me/923010226151">+92 301 0226151</a></p>
+<p>Your screenshots are read in your own browser and saved only on your device.</p></div></footer>
+</body></html>
